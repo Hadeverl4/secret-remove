@@ -1,0 +1,3 @@
+# Gộp C runtime vào exe để máy khác không cần cài Visual C++ Redistributable
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

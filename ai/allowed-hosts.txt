@@ -1,0 +1,20 @@
+# Host mà container AI được gọi tới (chỉ HTTPS cổng 443). Sửa xong chạy lại lệnh run.
+# Claude Code
+api.anthropic.com
+claude.ai
+claude.com
+platform.claude.com
+console.anthropic.com
+# Codex
+api.openai.com
+auth.openai.com
+chatgpt.com
+# Cài thư viện npm (xóa dòng này nếu không cần)
+registry.npmjs.org
+# VS Code / Cursor khi gắn vào container (bỏ dấu # nếu dùng)
+# update.code.visualstudio.com
+# vscode.download.prss.microsoft.com
+# marketplace.visualstudio.com
+# *.vsassets.io
+# *.cursor.sh
+# *.cursor.com

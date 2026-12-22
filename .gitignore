@@ -1,0 +1,10 @@
+# Hồ sơ công ty và bảng khôi phục chứa thông tin thật
+ho-so*.json
+*profile*.json
+*map*.json
+.secret-remove/
+.env*
+clean-source*.zip
+
+target/
+node_modules/

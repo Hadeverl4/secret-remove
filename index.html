@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': trình duyệt chặn mọi kết nối mạng từ trang này -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Secret Remove</title>
+<style>
+:root { color-scheme: light dark; --bg:#f6f7f8; --panel:#fff; --line:#d5d9de; --text:#1b1f24; --dim:#5c6570; --accent:#0b6b57; --on:#fff; --mark:#ffe2b8; --marktext:#6b3a00; }
+@media (prefers-color-scheme: dark) { :root { --bg:#15181b; --panel:#1d2125; --line:#363c43; --text:#e6e9ec; --dim:#9ba4ae; --accent:#4fc3a5; --on:#0c211b; --mark:#5a3c10; --marktext:#ffd9a0; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width:1240px; margin:0 auto; padding:20px 16px 48px; }
+h1 { font-size:20px; margin:0; } h2 { font-size:15px; margin:0; }
+.sub, .dim { color:var(--dim); } .sub { margin:2px 0 16px; }
+button { font:inherit; padding:7px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--text); cursor:pointer; }
+button:hover:not(:disabled) { border-color:var(--accent); } button:disabled { opacity:.5; cursor:default; }
+button.primary { background:var(--accent); border-color:var(--accent); color:var(--on); font-weight:600; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.tabs { display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid var(--line); margin-bottom:16px; }
+.tabs button { border:0; border-bottom:3px solid transparent; border-radius:0; background:none; }
+.tabs button[aria-selected=true] { border-bottom-color:var(--accent); font-weight:600; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .cols > *, .split > * { min-width:0; }
+.rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:10px; }
+.split { display:grid; grid-template-columns:280px 1fr; gap:14px; }
+@media (max-width:760px) { .cols, .split { grid-template-columns:1fr; } }
+textarea, pre { width:100%; margin:6px 0 0; padding:10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--text); font:13px/1.55 Consolas, monospace; }
+textarea { resize:vertical; } .big { height:380px; }
+pre { overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+mark { background:var(--mark); color:var(--marktext); border-radius:3px; padding:0 2px; }
+details { border:1px solid var(--line); border-radius:6px; background:var(--panel); padding:8px 12px; margin-bottom:16px; }
+summary { cursor:pointer; } label.opt { margin-right:16px; }
+.drop { border:2px dashed var(--line); border-radius:8px; padding:26px; text-align:center; } .drop.over { border-color:var(--accent); }
+.list { height:380px; overflow:auto; margin-top:6px; border:1px solid var(--line); border-radius:6px; background:var(--panel); }
+.list button { display:flex; justify-content:space-between; gap:8px; width:100%; text-align:left; border:0; border-radius:0; background:none; padding:5px 10px; font-size:13px; overflow-wrap:anywhere; }
+.list button[aria-current=true] { background:var(--mark); color:var(--marktext); }
+table { width:100%; border-collapse:collapse; font-size:13px; } th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+td code { overflow-wrap:anywhere; font-family:Consolas, monospace; } .tablewrap { overflow-x:auto; }
+input[type=text], select { flex:1; min-width:220px; font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--text); }
+.notes { list-style:none; padding:0; margin:10px 0; } .notes li { padding:5px 0; } .notes .warn { color:var(--marktext); font-weight:600; }
+.add { color:var(--accent); } .del { color:var(--marktext); }
+#findings, #check { margin-top:22px; } #checkList { list-style:none; padding:0; margin:8px 0; } #checkList li { padding:7px 0; border-bottom:1px solid var(--line); }
+#checkList .warn { color:var(--marktext); font-weight:600; } #checkList details { font-weight:400; margin:6px 0 0; } #checkList pre { max-height:260px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; } .chips button { padding:3px 10px; font-size:13px; } #status { position:sticky; bottom:0; margin:0; padding:8px 0; min-height:2.5em; background:var(--bg); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Secret Remove</h1>
+  <p class="sub">Che secret trước khi gửi cho AI. Mọi thứ xử lý ngay trên máy này, trang không có quyền kết nối mạng.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="paste" aria-selected="true">Dán code / API</button>
+    <button role="tab" data-tab="folder" aria-selected="false">Thư mục / file</button>
+    <button role="tab" data-tab="ai" aria-selected="false">Làm việc với AI</button>
+    <button role="tab" data-tab="restore" aria-selected="false">Khôi phục từ AI</button>
+  </div>
+
+  <details id="settings">
+    <summary>Tùy chọn: hồ sơ công ty, luật riêng, mức che</summary>
+    <div class="row"><button id="maxLevel">Mức tối đa</button><button id="normalLevel">Mức thường</button><button id="saveProfile">Lưu hồ sơ</button><button id="loadProfile">Nạp hồ sơ</button><input type="file" id="profileInput" accept=".json" hidden></div>
+    <div class="rules">
+      <div><label for="company">Tên công ty, sản phẩm, đối tác, nhân viên</label><textarea id="company" rows="4" spellcheck="false" placeholder="Công ty CP Công nghệ Sao Việt&#10;Nguyễn Văn An"></textarea></div>
+      <div><label for="custom">Từ hoặc mẫu cần che</label><textarea id="custom" rows="4" spellcheck="false" placeholder="AcmePay&#10;KH*&#10;/HD-\d{6}/"></textarea></div>
+      <div><label for="keys">Tên biến cần che giá trị</label><textarea id="keys" rows="4" spellcheck="false" placeholder="ma_khach_hang&#10;gia_von"></textarea></div>
+      <div><label for="allow">Không bao giờ che</label><textarea id="allow" rows="4" spellcheck="false" placeholder="demo123&#10;test_*"></textarea></div>
+    </div>
+    <p class="dim" style="margin:6px 0 0">Ô tên tự nhận có dấu, không dấu, viết liền, SaoViet, sao_viet, domain. Ba ô còn lại: mỗi dòng một luật, không phân biệt hoa thường. Dấu * thay cho phần bất kỳ, /.../ là regex.</p>
+    <div class="row" id="opts"></div>
+  </details>
+
+  <section data-panel="paste">
+    <div class="cols">
+      <div><label for="input"><h2>Bản gốc</h2></label><textarea id="input" class="big" spellcheck="false" placeholder="Dán code, .env, curl, request/response, log..."></textarea></div>
+      <div><h2>Bản sạch</h2><pre id="output" class="big" tabindex="0"></pre></div>
+    </div>
+    <div class="row"><button class="primary" id="copyPaste" disabled>Copy bản sạch</button><button id="clearPaste">Xóa hết</button></div>
+  </section>
+
+  <section data-panel="folder" hidden>
+    <div class="drop" id="drop">
+      <div>Kéo thả thư mục hoặc file vào đây</div>
+      <div class="row" style="justify-content:center"><button id="pickDir">Chọn thư mục</button><button id="pickFiles">Chọn file</button></div>
+      <div class="dim">Tự bỏ qua .git, node_modules, file khóa và file nhị phân. File gốc không bị sửa.</div>
+      <input type="file" id="dirInput" webkitdirectory hidden><input type="file" id="fileInput" multiple hidden>
+    </div>
+    <div id="folderResult" hidden>
+      <div class="row"><button class="primary" id="zip">Tải ZIP sạch</button><button id="copyAll">Copy tất cả thành một văn bản</button></div>
+      <div class="split">
+        <div><h2 id="fileCount"></h2><div class="list" id="fileList"></div></div>
+        <div><h2 id="previewName">Xem trước</h2><pre id="preview" class="big" tabindex="0"></pre></div>
+      </div>
+      <details id="skippedBox" style="margin-top:14px"><summary id="skippedCount"></summary><pre id="skipped"></pre></details>
+    </div>
+  </section>
+
+  <section data-panel="ai" hidden>
+    <p id="aiMissing">Tab này chỉ hoạt động trong SecretRemove.exe.</p>
+    <div id="aiMain" hidden>
+      <p id="aiCheck" class="dim">Đang kiểm tra Docker...</p>
+      <details id="aiNew" class="step"><summary>Tạo vùng sạch mới</summary>
+        <label for="aiSrc">Source gốc</label>
+        <div class="row"><input id="aiSrc" type="text" spellcheck="false" placeholder="C:\du-an"><button id="aiPick">Chọn thư mục</button></div>
+        <label for="aiWs">Vùng sạch cho AI (AI thấy được đường dẫn này, đừng để tên công ty)</label>
+        <div class="row"><input id="aiWs" type="text" spellcheck="false"></div>
+        <div class="row"><label><input type="checkbox" id="aiMax" checked> Mức tối đa</label><button class="primary" id="aiOpen">Lọc và tạo</button></div>
+        <p class="dim" style="margin:0">Dùng tên công ty và luật riêng trong phần Tùy chọn ở trên.</p>
+      </details>
+      <div class="row"><label for="aiList">Vùng sạch đang dùng</label><select id="aiList"></select><button id="aiExplore">Mở để đọc lướt</button><button id="aiRefresh">Lọc lại từ source</button></div>
+      <p id="aiSource" class="dim" style="margin:0"></p>
+      <ul id="aiReport" class="notes"></ul>
+      <h2>Mở AI trong container</h2>
+      <div class="row"><button class="primary" data-run="claude">Claude Code</button><button class="primary" data-run="codex">Codex</button><button data-run="codex-login">Đăng nhập Codex</button><button data-run="editor">VS Code / Cursor</button><button id="aiMcp">Copy cấu hình MCP</button><button id="aiStop">Dừng mọi phiên AI</button></div>
+      <p class="dim" style="margin:0">AI mở trong cửa sổ riêng và chỉ thấy vùng sạch. Claude Code: gõ /login ở lần đầu. MCP chỉ kín khi app AI không có công cụ đọc file nào khác.</p>
+      <pre id="aiConfig" hidden></pre>
+      <h2 style="margin-top:20px">Duyệt thay đổi của AI</h2>
+      <div class="row"><button id="aiStatus">Xem thay đổi</button></div>
+      <div id="aiReview" hidden>
+        <ul id="aiChanges" class="notes"></ul>
+        <pre id="aiDiff" class="big" tabindex="0"></pre>
+        <div class="row"><label><input type="checkbox" id="aiRead"> Tôi đã đọc hết thay đổi</label><label id="aiSecretsBox"><input type="checkbox" id="aiSecrets"> Cho AI dùng secret ở chỗ mới</label><label id="aiDeleteBox"><input type="checkbox" id="aiDelete"> Cho xóa file</label><button class="primary" id="aiApply" disabled>Ghi về source gốc</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="restore" hidden>
+    <p>Dán code AI trả về. Các chỗ <code>REDACTED_..._1</code> được đổi lại thành giá trị thật của lần che gần nhất. Bảng khôi phục chỉ nằm trong bộ nhớ, đóng trang là mất.</p>
+    <div class="cols">
+      <div><label for="aiText"><h2>Từ AI</h2></label><textarea id="aiText" class="big" spellcheck="false"></textarea></div>
+      <div><label for="restored"><h2>Đã khôi phục (có secret thật)</h2></label><textarea id="restored" class="big" readonly spellcheck="false"></textarea></div>
+    </div>
+    <div class="row"><button class="primary" id="copyRestored">Copy bản khôi phục</button></div>
+  </section>
+
+  <p id="status" role="status" class="dim"></p>
+
+  <section id="check" hidden>
+    <h2>Kiểm tra cuối trước khi gửi cho AI</h2>
+    <ul id="checkList"></ul>
+    <p class="dim">Tool không thể tự biết thuật toán hay quy trình nào là bí mật kinh doanh. Phần đó cần người của công ty duyệt.</p>
+  </section>
+
+  <section id="findings" hidden>
+    <div class="row"><h2 id="findCount"></h2><label><input type="checkbox" id="reveal"> Hiện giá trị gốc</label></div>
+    <p class="dim" style="margin:0 0 6px">Bỏ chọn dòng nào nếu đó không phải thông tin nhạy cảm.</p>
+    <div class="tablewrap"><table><thead><tr><th>Che</th><th>Thay bằng</th><th>Giá trị gốc</th><th>Số lần</th><th>File</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="ai-tab.js"></script>
+</body>
+</html>
